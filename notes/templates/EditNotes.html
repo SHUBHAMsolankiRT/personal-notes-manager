@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}Edit Note · Notes Manager{% endblock %}
+{% block content %}
+<div class="form-card">
+  <h2>Edit Note #{{ idt }}</h2>
+  <form method="post" action="{% url 'update_note' note.id idt %}">
+    {% csrf_token %}
+    <label>Title<input type="text" name="title" maxlength="60" value="{{ note.title }}" required></label>
+    <label>Category
+      <select name="category">
+        {% for value, label in categories %}<option value="{{ value }}" {% if note.category == value %}selected{% endif %}>{{ label }}</option>{% endfor %}
+      </select>
+    </label>
+    <label>Content<textarea name="content" rows="10">{{ note.content }}</textarea></label>
+    <div class="row">
+      <button class="btn btn-primary" type="submit">Update Note</button>
+      <a class="btn btn-ghost" href="{% url 'dashboard' %}">Back to Dashboard</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

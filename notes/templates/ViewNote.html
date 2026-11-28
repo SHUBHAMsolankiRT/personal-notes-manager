@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}{{ note.title }} · Notes Manager{% endblock %}
+{% block content %}
+<div class="form-card">
+  <span class="badge {{ note.category|lower }}">{{ note.category }}</span>
+  <h2>{{ note.title }}</h2>
+  <small>Created {{ note.created_at|date:"d M Y, H:i" }} · Updated {{ note.updated_at|date:"d M Y, H:i" }}</small>
+  <div class="note-body">{{ note.content|linebreaks }}</div>
+  <div class="row">
+    <a class="btn btn-primary" href="{% url 'edit_notes' note.id 1 %}">Edit</a>
+    <a class="btn btn-ghost" href="{% url 'dashboard' %}">Back</a>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard · Notes Manager{% endblock %}
+{% block content %}
+<div class="layout">
+  <aside class="sidebar">
+    <a class="btn btn-primary block" href="{% url 'addNotes' %}">+ New Note</a>
+    <nav>
+      <a href="{% url 'dashboard' %}" class="{% if not selected_category %}active{% endif %}">All Notes <span class="count">{{ total }}</span></a>
+      {% for c in categories %}
+        <a href="?category={{ c.name }}" class="{% if selected_category == c.name %}active{% endif %}">{{ c.name }} <span class="count">{{ c.count }}</span></a>
+      {% endfor %}
+    </nav>
+  </aside>
+
+  <section class="content">
+    <form class="search" method="get">
+      {% if selected_category %}<input type="hidden" name="category" value="{{ selected_category }}">{% endif %}
+      <input type="search" name="search" value="{{ search }}" placeholder="Search notes by title, content or category…">
+      <button class="btn btn-primary" type="submit">Search</button>
+    </form>
+
+    <h2>{{ selected_category|default:"All Notes" }} {% if search %}<small>— results for “{{ search }}”</small>{% endif %}</h2>
+
+    {% if notes %}
+    <div class="grid">
+      {% for note in notes %}
+      <article class="card">
+        <span class="badge {{ note.category|lower }}">{{ note.category }}</span>
+        <h3>{{ note.title }}</h3>
+        <p>{{ note.content|truncatewords:25 }}</p>
+        <div class="card-foot">
+          <small>{{ note.updated_at|date:"d M Y" }}</small>
+          <div class="actions">
+            <a class="btn btn-small" href="{% url 'view_notes' note.id %}">View</a>
+            <a class="btn btn-small" href="{% url 'edit_notes' note.id forloop.counter %}">Edit</a>
+            <form method="post" action="{% url 'delete_note' note.id %}" onsubmit="return confirm('Delete this note?');">
+              {% csrf_token %}<button class="btn btn-small btn-danger" type="submit">Delete</button>
+            </form>
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    {% else %}
+      <div class="empty">No notes found. <a href="{% url 'addNotes' %}">Create your first note</a>.</div>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

@@ -1,0 +1,48 @@
+:root{--bg:#f4f6fb;--surface:#fff;--text:#1f2937;--muted:#6b7280;--primary:#4f46e5;--primary-d:#4338ca;--border:#e5e7eb;--danger:#dc2626;--shadow:0 2px 10px rgba(0,0,0,.06)}
+[data-theme=dark]{--bg:#0f172a;--surface:#1e293b;--text:#e5e7eb;--muted:#94a3b8;--border:#334155;--shadow:0 2px 10px rgba(0,0,0,.4)}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text)}
+a{color:var(--primary);text-decoration:none}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:.8rem 1.5rem;background:var(--surface);box-shadow:var(--shadow);position:sticky;top:0;z-index:5}
+.brand{font-weight:700;font-size:1.2rem;color:var(--text)}
+.topbar-right{display:flex;align-items:center;gap:.8rem}
+.hello{color:var(--muted)}
+.container{max-width:1100px;margin:1.5rem auto;padding:0 1rem}
+.btn{display:inline-block;border:0;border-radius:8px;padding:.6rem 1.1rem;font-size:.95rem;cursor:pointer;background:var(--border);color:var(--text)}
+.btn-primary{background:var(--primary);color:#fff}.btn-primary:hover{background:var(--primary-d)}
+.btn-ghost{background:transparent;border:1px solid var(--border)}
+.btn-danger{background:var(--danger);color:#fff}
+.btn-small{padding:.3rem .7rem;font-size:.82rem}
+.btn.block{display:block;text-align:center;width:100%}
+.icon-btn{background:none;border:0;font-size:1.2rem;cursor:pointer}
+.messages{margin-bottom:1rem}
+.msg{padding:.7rem 1rem;border-radius:8px;margin-bottom:.5rem;background:#e0e7ff;color:#1e1b4b}
+.msg.success{background:#dcfce7;color:#14532d}.msg.error{background:#fee2e2;color:#7f1d1d}
+.auth-card,.form-card{background:var(--surface);border-radius:14px;box-shadow:var(--shadow);padding:1.8rem}
+.auth-card{max-width:400px;margin:3rem auto}.form-card{max-width:720px;margin:0 auto}
+.tabs{display:flex;margin-bottom:1.2rem;border-bottom:1px solid var(--border)}
+.tab{flex:1;background:none;border:0;padding:.7rem;cursor:pointer;color:var(--muted);font-size:1rem;border-bottom:3px solid transparent}
+.tab.active{color:var(--primary);border-color:var(--primary);font-weight:600}
+form label{display:block;margin-bottom:1rem;font-weight:600;font-size:.9rem}
+input,select,textarea{width:100%;margin-top:.35rem;padding:.65rem .8rem;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);font:inherit}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--primary);border-color:transparent}
+.hidden{display:none}.row{display:flex;gap:.6rem;margin-top:.5rem}
+.layout{display:grid;grid-template-columns:230px 1fr;gap:1.5rem}
+.sidebar{background:var(--surface);border-radius:14px;padding:1rem;box-shadow:var(--shadow);height:fit-content}
+.sidebar nav{margin-top:1rem;display:flex;flex-direction:column;gap:.25rem}
+.sidebar nav a{display:flex;justify-content:space-between;padding:.6rem .8rem;border-radius:8px;color:var(--text)}
+.sidebar nav a.active,.sidebar nav a:hover{background:var(--primary);color:#fff}
+.count{opacity:.7;font-size:.85rem}
+.search{display:flex;gap:.6rem;margin-bottom:1rem}.search input{margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1rem}
+.card{background:var(--surface);border-radius:14px;box-shadow:var(--shadow);padding:1.1rem;display:flex;flex-direction:column;transition:transform .15s}
+.card:hover{transform:translateY(-3px)}
+.card h3{margin:.6rem 0 .3rem}.card p{color:var(--muted);flex:1;white-space:pre-line;overflow-wrap:anywhere}
+.card-foot{display:flex;justify-content:space-between;align-items:center;margin-top:.8rem;gap:.5rem;flex-wrap:wrap}
+.card-foot small,.form-card small{color:var(--muted)}
+.actions{display:flex;gap:.3rem}.actions form{margin:0}
+.badge{display:inline-block;padding:.15rem .6rem;border-radius:99px;font-size:.75rem;font-weight:600;background:#e0e7ff;color:#3730a3}
+.badge.study{background:#dbeafe;color:#1e40af}.badge.work{background:#fef3c7;color:#92400e}.badge.personal{background:#fce7f3;color:#9d174d}
+.empty{text-align:center;padding:3rem;background:var(--surface);border-radius:14px;color:var(--muted)}
+.note-body{margin:1.2rem 0;line-height:1.7;overflow-wrap:anywhere}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.hello{display:none}}

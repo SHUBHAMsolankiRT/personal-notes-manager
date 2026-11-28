@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}Add Note · Notes Manager{% endblock %}
+{% block content %}
+<div class="form-card">
+  <h2>Add New Note</h2>
+  <form method="post" action="{% url 'addingNotes' %}">
+    {% csrf_token %}
+    <label>Title<input type="text" name="title" maxlength="60" required autofocus></label>
+    <label>Category
+      <select name="category">
+        {% for value, label in categories %}<option value="{{ value }}">{{ label }}</option>{% endfor %}
+      </select>
+    </label>
+    <label>Content<textarea name="content" rows="10"></textarea></label>
+    <div class="row">
+      <button class="btn btn-primary" type="submit">Save Note</button>
+      <a class="btn btn-ghost" href="{% url 'dashboard' %}">Cancel</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

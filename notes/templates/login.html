@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block title %}Login · Notes Manager{% endblock %}
+{% block content %}
+<div class="auth-card">
+  <div class="tabs">
+    <button type="button" class="tab {% if not show_signup %}active{% endif %}" data-target="loginForm">Login</button>
+    <button type="button" class="tab {% if show_signup %}active{% endif %}" data-target="signupForm">Sign up</button>
+  </div>
+
+  <form id="loginForm" method="post" action="{% url 'login' %}" class="{% if show_signup %}hidden{% endif %}">
+    {% csrf_token %}
+    <label>Username<input type="text" name="username" required autofocus></label>
+    <label>Password<input type="password" name="password" required></label>
+    <button class="btn btn-primary" type="submit">Login</button>
+  </form>
+
+  <form id="signupForm" method="post" action="{% url 'sign_up' %}" class="{% if not show_signup %}hidden{% endif %}">
+    {% csrf_token %}
+    <label>Username<input type="text" name="username" required></label>
+    <label>Password<input type="password" name="password" minlength="6" required></label>
+    <label>Confirm password<input type="password" name="con-password" minlength="6" required></label>
+    <button class="btn btn-primary" type="submit">Create account</button>
+  </form>
+</div>
+<script>
+document.querySelectorAll('.tab').forEach(function (t) {
+  t.addEventListener('click', function () {
+    document.querySelectorAll('.tab').forEach(function (x) { x.classList.toggle('active', x === t); });
+    ['loginForm', 'signupForm'].forEach(function (id) {
+      document.getElementById(id).classList.toggle('hidden', id !== t.dataset.target);
+    });
+  });
+});
+</script>
+{% endblock %}
