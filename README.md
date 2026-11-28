@@ -17,9 +17,9 @@ Python 3 · Django · SQLite · HTML5 · CSS3 · JavaScript
 
 ## Screenshots
 
-| Login | Sign up |
+| Sign up | Login |
 |---|---|
-| ![Login](screenshots/login.png) | ![Signup](screenshots/signup.png) |
+| ![Signup](screenshots/signup.png) |  ![Login](screenshots/login.png) |
 
 | Dashboard | Add Note |
 |---|---|
